@@ -6,7 +6,6 @@ import net.minecraft.client.network.ServerInfo;
 import net.minecraft.client.option.CloudRenderMode;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.GraphicsMode;
-import net.minecraft.client.option.ParticlesMode;
 import net.minecraft.client.option.SimpleOption;
 import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
@@ -80,9 +79,9 @@ public class ModuleManager {
         opt("Fancy Graphics", "Full quality leaves and water.", OPT, "gfx", o -> o.getGraphicsMode(), GraphicsMode.FANCY);
         opt("No Clouds", "Do not render clouds.", OPT, "clouds", o -> o.getCloudRenderMode(), CloudRenderMode.OFF);
         opt("Fast Clouds", "Flat cheap clouds.", OPT, "clouds", o -> o.getCloudRenderMode(), CloudRenderMode.FAST);
-        opt("Minimal Particles", "Almost no particles.", OPT, "particles", o -> o.getParticles(), ParticlesMode.MINIMAL);
-        opt("Decreased Particles", "Fewer particles.", OPT, "particles", o -> o.getParticles(), ParticlesMode.DECREASED);
-        opt("All Particles", "Every particle.", OPT, "particles", o -> o.getParticles(), ParticlesMode.ALL);
+        add(new ParticlesModule("Minimal Particles", "Almost no particles.", 2).group("particles"));
+        add(new ParticlesModule("Decreased Particles", "Fewer particles.", 1).group("particles"));
+        add(new ParticlesModule("All Particles", "Every particle.", 0).group("particles"));
         opt("Smooth Lighting Off", "Flat lighting, faster chunks.", OPT, "ao", o -> o.getAo(), false);
         opt("No Entity Shadows", "Skip shadow blobs under mobs.", OPT, "shadows", o -> o.getEntityShadows(), false);
         for (double e : new double[]{0.5, 1.0, 2.0, 3.0}) {
