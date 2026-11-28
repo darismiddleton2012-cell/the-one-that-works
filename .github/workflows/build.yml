@@ -7,6 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Arrange files
+        run: |
+          shopt -s nullglob
+          for f in *.java; do
+            pkg=$(grep -m1 '^package ' "$f" | sed 's/^package \(.*\);.*/\1/' | tr -d '\r')
+            dir="src/main/java/$(echo "$pkg" | tr . /)"
+            mkdir -p "$dir"
+            mv "$f" "$dir/"
+          done
+          mkdir -p src/main/resources gradle/wrapper
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+          if [ -f gradle-wrapper.properties ]; then mv gradle-wrapper.properties gradle/wrapper/; fi
+          find src -type f | sort
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,3 +32,4 @@ jobs:
         with:
           name: milk-client-jar
           path: build/libs/*.jar
+          if-no-files-found: error
